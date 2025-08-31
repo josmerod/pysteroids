@@ -35,8 +35,14 @@ def main():
 
         updatable.update(dt)
 
+        for shot in shots:
+            for asteroid in asteroids:
+                if shot.check_collision(asteroid):
+                    asteroid.split()
+                    shot.kill()
+
         for asteroid in asteroids:
-            if asteroid.collides_with(player):
+            if asteroid.check_collision(player):
                 print("Game over!")
                 sys.exit()
 
